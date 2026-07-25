@@ -1,0 +1,10 @@
+Timestamp,Location,Vehicle_Count,Average_Speed,Weather,Signal_Time,Accidents,Congestion_Level
+2026-03-01 08:00,Junction_A,120.0,45.5,Clear,60,0,Medium
+2026-03-01 08:05,Junction_A,140.0,38.0,Clear,60,0,High
+2026-03-01 08:15,Junction_A,110.0,31.0,Clear,60,1,Medium
+2026-03-01 08:00,Junction_B,85.0,55.0,Rainy,45,0,Low
+2026-03-01 08:15,Junction_B,130.0,30.0,Rainy,60,0,High
+2026-03-01 08:00,Junction_C,300.0,15.0,Foggy,90,1,High
+2026-03-01 08:05,Junction_C,280.0,18.5,Foggy,90,0,High
+2026-03-01 08:10,Junction_C,250.0,20.0,Foggy,75,0,Medium
+2026-03-01 08:15,Junction_C,190.0,32.0,Foggy,60,0,Low
