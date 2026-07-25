@@ -1,0 +1,11 @@
+Customer_ID,Name,Age,Salary,Gender,City,Joining_Date,Currency,Monthly_Spending
+101,Alice,25.0,50000.0,Female,Delhi,01-01-2023,USD,1500
+102,Bob,200.0,,Male,Mumbai,2023/02/15,INR,2000
+103,Charli,35.0,65000.0,Male,Delhi,15-Mar-2023,USD,1800
+104,David,-5.0,70000.0,Male,Chennai,2023-04-10,EUR,1700
+104,David,28.0,70000.0,Male,Chennai,2023-04-10,EUR,1700
+106,Eva,45.0,80000.0,Female,Banglore,05/05/2023,USD,3000
+107,Frank,,,Male,Bangalore,2023.06.01,INR,2500
+108,Grace,38.0,120000.0,Female,Delhi,07-Jul-2023,USD,4000
+109,Hary,29.0,40000.0,Female,Mumabi,2023/08/10,USD,1600
+110,Ivy,150.0,500000.0,Female,Mumbai,10-09-2023,EUR,100000
