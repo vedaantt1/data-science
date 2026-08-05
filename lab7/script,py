@@ -1,0 +1,214 @@
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# ------------------------------------------------------------
+# Create Folder to Save Graphs
+# ------------------------------------------------------------
+folder = "Retail_Graphs"
+if not os.path.exists(folder):
+    os.makedirs(folder)
+
+# ------------------------------------------------------------
+# Create Sample Dataset
+# ------------------------------------------------------------
+np.random.seed(100)
+months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+]
+cities = ["Delhi", "Mumbai", "Bangalore", "Chennai", "Hyderabad"]
+categories = ["Grocery", "Electronics", "Clothing", "Furniture", "Cosmetics"]
+segments = ["Regular", "Premium", "Wholesale"]
+payments = ["Cash", "Card", "UPI"]
+products = ["Rice", "TV", "Shirt", "Sofa", "Soap", "Laptop", "Chair", "Milk"]
+rows = 250
+
+df = pd.DataFrame({
+    "Month": np.random.choice(months, rows),
+    "City": np.random.choice(cities, rows),
+    "Category": np.random.choice(categories, rows),
+    "Customer_Segment": np.random.choice(segments, rows),
+    "Payment_Method": np.random.choice(payments, rows),
+    "Product": np.random.choice(products, rows),
+    "Quantity": np.random.randint(1, 15, rows),
+    "Sales": np.random.randint(500, 50000, rows),
+    "Profit": np.random.randint(100, 8000, rows)
+})
+
+print("=" * 60)
+print("RETAIL DATASET")
+print("=" * 60)
+print(df.head())
+
+# ------------------------------------------------------------
+# Automatic Chart Selection
+# ------------------------------------------------------------
+print("\nAutomatic Chart Suggestions\n")
+for col in df.columns:
+    if df[col].dtype == "object":
+        print(col, "--> Count Plot")
+    else:
+        print(col, "--> Histogram / Boxplot")
+
+# ------------------------------------------------------------
+# Visualization 1 : Sales by City
+# ------------------------------------------------------------
+plt.figure(figsize=(8, 5))
+sns.barplot(x="City", y="Sales", data=df, estimator=np.sum)
+plt.title("Total Sales by City")
+plt.savefig(folder + "/1_Sales_by_City.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 2 : Sales by Product Category
+# ------------------------------------------------------------
+plt.figure(figsize=(8, 5))
+sns.barplot(x="Category", y="Sales", data=df, estimator=np.sum)
+plt.title("Sales by Product Category")
+plt.xticks(rotation=20)
+plt.savefig(folder + "/2_Category_Sales.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 3 : Customer Segment Count
+# ------------------------------------------------------------
+plt.figure(figsize=(6, 4))
+sns.countplot(x="Customer_Segment", data=df)
+plt.title("Customer Segments")
+plt.savefig(folder + "/3_Customer_Segment.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 4 : Payment Method Distribution
+# ------------------------------------------------------------
+payment = df["Payment_Method"].value_counts()
+plt.figure(figsize=(6, 6))
+plt.pie(payment.values, labels=payment.index, autopct="%1.1f%%")
+plt.title("Payment Methods")
+plt.savefig(folder + "/4_Payment_Methods.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 5 : Monthly Sales Trend
+# ------------------------------------------------------------
+monthly = df.groupby("Month")["Sales"].sum().reindex(months)
+plt.figure(figsize=(10, 5))
+plt.plot(monthly.index, monthly.values, marker="o")
+plt.title("Monthly Sales Trend")
+plt.grid(True)
+plt.savefig(folder + "/5_Monthly_Trend.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 6 : Profit Distribution
+# ------------------------------------------------------------
+plt.figure(figsize=(7, 5))
+sns.histplot(df["Profit"], bins=20, kde=True)
+plt.title("Profit Distribution")
+plt.savefig(folder + "/6_Profit_Histogram.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 7 : Sales Boxplot
+# ------------------------------------------------------------
+plt.figure(figsize=(7, 4))
+sns.boxplot(x=df["Sales"])
+plt.title("Sales Boxplot")
+plt.savefig(folder + "/7_Sales_Boxplot.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 8 : Correlation Heatmap
+# ------------------------------------------------------------
+plt.figure(figsize=(6, 5))
+sns.heatmap(
+    df[["Sales", "Profit", "Quantity"]].corr(),
+    annot=True,
+    cmap="coolwarm"
+)
+plt.title("Correlation Heatmap")
+plt.savefig(folder + "/8_Heatmap.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 9 : Top Performing Products
+# ------------------------------------------------------------
+top = df.groupby("Product")["Sales"].sum().sort_values(ascending=False)
+plt.figure(figsize=(8, 5))
+sns.barplot(x=top.index, y=top.values)
+plt.xticks(rotation=40)
+plt.title("Top Performing Products")
+plt.savefig(folder + "/9_Top_Products.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 10 : Sales vs Profit
+# ------------------------------------------------------------
+plt.figure(figsize=(7, 5))
+sns.scatterplot(x="Sales", y="Profit", hue="Category", data=df)
+plt.title("Sales vs Profit")
+plt.savefig(folder + "/10_Sales_vs_Profit.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 11 : Sales by Customer Segment
+# ------------------------------------------------------------
+plt.figure(figsize=(7, 5))
+sns.barplot(
+    x="Customer_Segment",
+    y="Sales",
+    data=df,
+    estimator=np.sum
+)
+plt.title("Sales by Customer Segment")
+plt.savefig(folder + "/11_Segment_Sales.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Visualization 12 : Quantity Sold by Category
+# ------------------------------------------------------------
+plt.figure(figsize=(8, 5))
+sns.boxplot(x="Category", y="Quantity", data=df)
+plt.title("Quantity by Category")
+plt.xticks(rotation=20)
+plt.savefig(folder + "/12_Category_Quantity.png")
+plt.show()
+
+# ------------------------------------------------------------
+# Business Analytics
+# ------------------------------------------------------------
+print("\n================ BUSINESS ANALYTICS ================\n")
+
+# Sales across Regions
+city_sales = df.groupby("City")["Sales"].sum()
+print("Sales Across Cities\n")
+print(city_sales)
+
+# Top Products
+print("\nTop Performing Products\n")
+print(df.groupby("Product")["Sales"].sum().sort_values(ascending=False).head())
+
+# Seasonal Trend
+print("\nMonthly Sales Trend\n")
+print(monthly)
+
+# ------------------------------------------------------------
+# Analytical Observations
+# ------------------------------------------------------------
+print("\n================ ANALYTICAL OBSERVATIONS ================\n")
+print("1. Sales comparison across cities identifies high-performing regions.")
+print("2. Product category analysis highlights the most profitable categories.")
+print("3. Customer segment visualization shows customer distribution.")
+print("4. Payment method pie chart shows preferred payment options.")
+print("5. Monthly line chart reveals seasonal sales trends.")
+print("6. Histogram explains profit distribution.")
+print("7. Boxplot helps detect sales outliers.")
+print("8. Heatmap shows relationships between Sales, Profit, and Quantity.")
+print("9. Top product chart identifies best-selling products.")
+print("10. Scatter plot visualizes the relationship between Sales and Profit.")
+print("11. All visualizations are automatically saved in the 'Retail_Graphs' folder.")
+print("12. This dashboard supports business decision-making and performance analysis.")
+print("\nGraphs successfully exported to folder :", folder)
